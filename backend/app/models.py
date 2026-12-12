@@ -2,7 +2,7 @@ import uuid
 from datetime import UTC, datetime
 
 from pydantic import EmailStr
-from sqlmodel import Field, SQLModel
+from sqlmodel import Field, Relationship, SQLModel
 
 
 def get_datetime_utc() -> datetime:
@@ -52,6 +52,9 @@ class User(UserBase, table=True):
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     hashed_password: str
     created_at: datetime | None = Field(default_factory=get_datetime_utc)
+    knowledge_docs: list["KnowledgeDoc"] = Relationship(  # noqa: UP037
+        back_populates="owner", cascade_delete=True
+    )
 
 
 # Properties to return via API, id is always required
@@ -84,3 +87,38 @@ class TokenPayload(SQLModel):
 class NewPassword(SQLModel):
     token: str
     new_password: str = Field(min_length=8, max_length=128)
+
+
+# Database model for uploaded knowledge base documents
+class KnowledgeDoc(SQLModel, table=True):
+    __tablename__ = "knowledgedoc"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    title: str = Field(max_length=255)
+    file_type: str = Field(max_length=16)
+    content: str
+    char_count: int
+    created_at: datetime = Field(default_factory=get_datetime_utc)
+    owner_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="CASCADE", index=True
+    )
+    owner: User | None = Relationship(back_populates="knowledge_docs")
+
+
+# Metadata returned in document lists (content omitted for performance)
+class KnowledgeDocPublic(SQLModel):
+    id: uuid.UUID
+    title: str
+    file_type: str
+    char_count: int
+    created_at: datetime
+    owner_id: uuid.UUID
+
+
+class KnowledgeDocDetail(KnowledgeDocPublic):
+    content: str
+
+
+class KnowledgeDocsPublic(SQLModel):
+    data: list[KnowledgeDocPublic]
+    count: int
