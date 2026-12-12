@@ -5,6 +5,16 @@ export type ClientOptions = {
 };
 
 /**
+ * Body_knowledge-upload_knowledge_doc
+ */
+export type Body_knowledge_upload_knowledge_doc = {
+    /**
+     * File
+     */
+    file: Blob | File;
+};
+
+/**
  * Body_login-login_access_token
  */
 export type Body_login_login_access_token = {
@@ -42,6 +52,84 @@ export type HTTPValidationError = {
      * Detail
      */
     detail?: Array<ValidationError>;
+};
+
+/**
+ * KnowledgeDocDetail
+ */
+export type KnowledgeDocDetail = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * File Type
+     */
+    file_type: string;
+    /**
+     * Char Count
+     */
+    char_count: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Content
+     */
+    content: string;
+};
+
+/**
+ * KnowledgeDocPublic
+ */
+export type KnowledgeDocPublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * File Type
+     */
+    file_type: string;
+    /**
+     * Char Count
+     */
+    char_count: number;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+};
+
+/**
+ * KnowledgeDocsPublic
+ */
+export type KnowledgeDocsPublic = {
+    /**
+     * Data
+     */
+    data: Array<KnowledgeDocPublic>;
+    /**
+     * Count
+     */
+    count: number;
 };
 
 /**
@@ -655,6 +743,125 @@ export type usersUpdateUserResponses = {
 };
 
 export type usersUpdateUserResponse = usersUpdateUserResponses[keyof usersUpdateUserResponses];
+
+export type knowledgeUploadKnowledgeDocData = {
+    body: Body_knowledge_upload_knowledge_doc;
+    path?: never;
+    query?: never;
+    url: '/api/v1/knowledge/upload';
+};
+
+export type knowledgeUploadKnowledgeDocErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type knowledgeUploadKnowledgeDocError = knowledgeUploadKnowledgeDocErrors[keyof knowledgeUploadKnowledgeDocErrors];
+
+export type knowledgeUploadKnowledgeDocResponses = {
+    /**
+     * Successful Response
+     */
+    200: KnowledgeDocPublic;
+};
+
+export type knowledgeUploadKnowledgeDocResponse = knowledgeUploadKnowledgeDocResponses[keyof knowledgeUploadKnowledgeDocResponses];
+
+export type knowledgeReadKnowledgeDocsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/knowledge/';
+};
+
+export type knowledgeReadKnowledgeDocsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type knowledgeReadKnowledgeDocsError = knowledgeReadKnowledgeDocsErrors[keyof knowledgeReadKnowledgeDocsErrors];
+
+export type knowledgeReadKnowledgeDocsResponses = {
+    /**
+     * Successful Response
+     */
+    200: KnowledgeDocsPublic;
+};
+
+export type knowledgeReadKnowledgeDocsResponse = knowledgeReadKnowledgeDocsResponses[keyof knowledgeReadKnowledgeDocsResponses];
+
+export type knowledgeDeleteKnowledgeDocData = {
+    body?: never;
+    path: {
+        /**
+         * Doc Id
+         */
+        doc_id: string;
+    };
+    query?: never;
+    url: '/api/v1/knowledge/{doc_id}';
+};
+
+export type knowledgeDeleteKnowledgeDocErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type knowledgeDeleteKnowledgeDocError = knowledgeDeleteKnowledgeDocErrors[keyof knowledgeDeleteKnowledgeDocErrors];
+
+export type knowledgeDeleteKnowledgeDocResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type knowledgeDeleteKnowledgeDocResponse = knowledgeDeleteKnowledgeDocResponses[keyof knowledgeDeleteKnowledgeDocResponses];
+
+export type knowledgeReadKnowledgeDocData = {
+    body?: never;
+    path: {
+        /**
+         * Doc Id
+         */
+        doc_id: string;
+    };
+    query?: never;
+    url: '/api/v1/knowledge/{doc_id}';
+};
+
+export type knowledgeReadKnowledgeDocErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type knowledgeReadKnowledgeDocError = knowledgeReadKnowledgeDocErrors[keyof knowledgeReadKnowledgeDocErrors];
+
+export type knowledgeReadKnowledgeDocResponses = {
+    /**
+     * Successful Response
+     */
+    200: KnowledgeDocDetail;
+};
+
+export type knowledgeReadKnowledgeDocResponse = knowledgeReadKnowledgeDocResponses[keyof knowledgeReadKnowledgeDocResponses];
 
 export type utilsTestEmailData = {
     body?: never;
