@@ -1,4 +1,4 @@
-import { BookOpen, Home, Users } from "lucide-react"
+import { BookOpen, Home, MessageSquareText, Users } from "lucide-react"
 
 import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
@@ -15,6 +15,7 @@ import { User } from "./User"
 const baseItems: Item[] = [
   { icon: Home, title: "Dashboard", path: "/" },
   { icon: BookOpen, title: "Knowledge Base", path: "/knowledge" },
+  { icon: MessageSquareText, title: "AI Assistant", path: "/chat" },
 ]
 
 export function AppSidebar() {

@@ -34,6 +34,8 @@ You can also configure these environment variables as needed:
 * `SMTP_USER`: The SMTP server user.
 * `EMAILS_FROM_EMAIL`: The email account used to send emails.
 * `SENTRY_DSN`: The DSN for Sentry.
+* `GEMINI_API_KEY`: The Google Gemini API key for the AI Operations Assistant (mark it as a secret; without it the chat endpoint returns `503`).
+* `GEMINI_MODEL`: The Gemini model name used for chat (defaults to a free-tier model).
 
 ### Secrets
 
