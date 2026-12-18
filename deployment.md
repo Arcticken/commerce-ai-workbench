@@ -26,6 +26,8 @@ To enable emails, add these optional environment variables with values from your
 
 To enable Sentry, configure `SENTRY_DSN`.
 
+To enable the AI Operations Assistant (streaming chat over the knowledge base), configure `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, which defaults to a free-tier Gemini model). Without a key the `/api/v1/chat/stream` endpoint returns `503`.
+
 ### Secrets
 
 Add these required values and mark them as secrets:

@@ -1,5 +1,5 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from pydantic import EmailStr
 from sqlmodel import Field, Relationship, SQLModel
@@ -55,6 +55,11 @@ class User(UserBase, table=True):
     knowledge_docs: list["KnowledgeDoc"] = Relationship(  # noqa: UP037
         back_populates="owner", cascade_delete=True
     )
+    chat_messages: list["ChatMessage"] = Relationship(  # noqa: UP037
+        back_populates="owner", cascade_delete=True
+    )
+    daily_chat_count: int = Field(default=0)
+    last_chat_date: date | None = Field(default=None)
 
 
 # Properties to return via API, id is always required
@@ -122,3 +127,43 @@ class KnowledgeDocDetail(KnowledgeDocPublic):
 class KnowledgeDocsPublic(SQLModel):
     data: list[KnowledgeDocPublic]
     count: int
+
+
+# Database model for AI Operations Assistant chat messages
+class ChatMessage(SQLModel, table=True):
+    __tablename__ = "chatmessage"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    owner_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="CASCADE", index=True
+    )
+    role: str = Field(max_length=16)
+    content: str
+    created_at: datetime = Field(default_factory=get_datetime_utc)
+    owner: User | None = Relationship(back_populates="chat_messages")
+
+
+# Properties to return via API for a single chat message
+class ChatMessagePublic(SQLModel):
+    id: uuid.UUID
+    role: str
+    content: str
+    created_at: datetime
+
+
+class ChatMessagesPublic(SQLModel):
+    data: list[ChatMessagePublic]
+    count: int
+
+
+# Remaining daily quota for the AI assistant
+class ChatQuotaPublic(SQLModel):
+    used: int
+    limit: int
+    remaining: int
+
+
+# Question sent by the frontend to the streaming endpoint
+class ChatQuestion(SQLModel):
+    question: str = Field(min_length=1, max_length=4000)
+    doc_ids: list[uuid.UUID] | None = None

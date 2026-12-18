@@ -2,7 +2,7 @@
 
 import { type Client, formDataBodySerializer, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { knowledgeDeleteKnowledgeDocData, knowledgeDeleteKnowledgeDocErrors, knowledgeDeleteKnowledgeDocResponses, knowledgeReadKnowledgeDocData, knowledgeReadKnowledgeDocErrors, knowledgeReadKnowledgeDocResponses, knowledgeReadKnowledgeDocsData, knowledgeReadKnowledgeDocsErrors, knowledgeReadKnowledgeDocsResponses, knowledgeUploadKnowledgeDocData, knowledgeUploadKnowledgeDocErrors, knowledgeUploadKnowledgeDocResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { chatClearChatHistoryData, chatClearChatHistoryResponses, chatReadChatHistoryData, chatReadChatHistoryResponses, chatReadChatQuotaData, chatReadChatQuotaResponses, chatStreamChatData, chatStreamChatErrors, chatStreamChatResponses, knowledgeDeleteKnowledgeDocData, knowledgeDeleteKnowledgeDocErrors, knowledgeDeleteKnowledgeDocResponses, knowledgeReadKnowledgeDocData, knowledgeReadKnowledgeDocErrors, knowledgeReadKnowledgeDocResponses, knowledgeReadKnowledgeDocsData, knowledgeReadKnowledgeDocsErrors, knowledgeReadKnowledgeDocsResponses, knowledgeUploadKnowledgeDocData, knowledgeUploadKnowledgeDocErrors, knowledgeUploadKnowledgeDocResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -276,7 +276,7 @@ export class KnowledgeService {
             }
         });
     }
-
+    
     /**
      * Read Knowledge Docs
      *
@@ -290,7 +290,7 @@ export class KnowledgeService {
             ...options
         });
     }
-
+    
     /**
      * Delete Knowledge Doc
      *
@@ -304,7 +304,7 @@ export class KnowledgeService {
             ...options
         });
     }
-
+    
     /**
      * Read Knowledge Doc
      *
@@ -316,6 +316,68 @@ export class KnowledgeService {
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/knowledge/{doc_id}',
             ...options
+        });
+    }
+}
+
+export class ChatService {
+    /**
+     * Clear Chat History
+     *
+     * Delete all of the current user's chat messages.
+     */
+    public static clearChatHistory<ThrowOnError extends boolean = true>(options?: Options<chatClearChatHistoryData, ThrowOnError>) {
+        return (options?.client ?? client).delete<chatClearChatHistoryResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/chat/history',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Chat History
+     *
+     * Retrieve the current user's chat history in chronological order.
+     */
+    public static readChatHistory<ThrowOnError extends boolean = true>(options?: Options<chatReadChatHistoryData, ThrowOnError>) {
+        return (options?.client ?? client).get<chatReadChatHistoryResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/chat/history',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Chat Quota
+     *
+     * Return how many free messages the user has consumed today.
+     */
+    public static readChatQuota<ThrowOnError extends boolean = true>(options?: Options<chatReadChatQuotaData, ThrowOnError>) {
+        return (options?.client ?? client).get<chatReadChatQuotaResponses, unknown, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/chat/quota',
+            ...options
+        });
+    }
+    
+    /**
+     * Stream Chat
+     *
+     * Answer a question about the user's knowledge base, streaming the reply as SSE.
+     */
+    public static streamChat<ThrowOnError extends boolean = true>(options: Options<chatStreamChatData, ThrowOnError>) {
+        return (options.client ?? client).post<chatStreamChatResponses, chatStreamChatErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/chat/stream',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
         });
     }
 }

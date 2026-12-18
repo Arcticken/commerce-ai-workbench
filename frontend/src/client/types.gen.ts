@@ -45,6 +45,74 @@ export type Body_login_login_access_token = {
 };
 
 /**
+ * ChatMessagePublic
+ */
+export type ChatMessagePublic = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Role
+     */
+    role: string;
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+};
+
+/**
+ * ChatMessagesPublic
+ */
+export type ChatMessagesPublic = {
+    /**
+     * Data
+     */
+    data: Array<ChatMessagePublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * ChatQuestion
+ */
+export type ChatQuestion = {
+    /**
+     * Question
+     */
+    question: string;
+    /**
+     * Doc Ids
+     */
+    doc_ids?: Array<string> | null;
+};
+
+/**
+ * ChatQuotaPublic
+ */
+export type ChatQuotaPublic = {
+    /**
+     * Used
+     */
+    used: number;
+    /**
+     * Limit
+     */
+    limit: number;
+    /**
+     * Remaining
+     */
+    remaining: number;
+};
+
+/**
  * HTTPValidationError
  */
 export type HTTPValidationError = {
@@ -862,6 +930,77 @@ export type knowledgeReadKnowledgeDocResponses = {
 };
 
 export type knowledgeReadKnowledgeDocResponse = knowledgeReadKnowledgeDocResponses[keyof knowledgeReadKnowledgeDocResponses];
+
+export type chatClearChatHistoryData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat/history';
+};
+
+export type chatClearChatHistoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type chatClearChatHistoryResponse = chatClearChatHistoryResponses[keyof chatClearChatHistoryResponses];
+
+export type chatReadChatHistoryData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat/history';
+};
+
+export type chatReadChatHistoryResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatMessagesPublic;
+};
+
+export type chatReadChatHistoryResponse = chatReadChatHistoryResponses[keyof chatReadChatHistoryResponses];
+
+export type chatReadChatQuotaData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat/quota';
+};
+
+export type chatReadChatQuotaResponses = {
+    /**
+     * Successful Response
+     */
+    200: ChatQuotaPublic;
+};
+
+export type chatReadChatQuotaResponse = chatReadChatQuotaResponses[keyof chatReadChatQuotaResponses];
+
+export type chatStreamChatData = {
+    body: ChatQuestion;
+    path?: never;
+    query?: never;
+    url: '/api/v1/chat/stream';
+};
+
+export type chatStreamChatErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type chatStreamChatError = chatStreamChatErrors[keyof chatStreamChatErrors];
+
+export type chatStreamChatResponses = {
+    /**
+     * Successful Response
+     */
+    200: unknown;
+};
 
 export type utilsTestEmailData = {
     body?: never;
